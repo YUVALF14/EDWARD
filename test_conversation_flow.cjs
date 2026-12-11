@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
 const {JSDOM}=require('jsdom');
-const dom=new JSDOM(fs.readFileSync('index.html','utf8'),{url:'https://edward.test/',runScripts:'outside-only',pretendToBeVisual:true});const w=dom.window;
+const dom=new JSDOM(fs.readFileSync('edward-loop-demo.html','utf8'),{url:'https://edward.test/',runScripts:'outside-only',pretendToBeVisual:true});const w=dom.window;
 w.matchMedia=q=>({matches:q.includes('reduced-motion'),addListener(){},removeListener(){}});w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};
 w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'));};
 class Media{constructor(src=''){this.src=src;this.currentTime=0;this.readyState=4;this.paused=true;this.volume=.3;}play(){this.paused=false;return Promise.resolve();}pause(){this.paused=true;}addEventListener(){}}

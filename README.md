@@ -1,10 +1,20 @@
+# EDWARD IV · The Paper Court
+
+The final Rabbi Berlin’s Garden MVP is playable at https://yuvalf14.github.io/EDWARD/.
+
+Download and open `index.html` in a browser to play offline. The file includes the game, artwork, and audio. Swipe or drag the cards, click a response, or use the arrow keys.
+
+---
+
+The previous Living Court campaign is documented below.
+
 # EDWARD IV · The Living Court
 
 Inhabit Edward IV’s kingship, 1461–1471: a historical narrative strategy game of work, movement, pleasure, family and power.
 
-**Play:** https://yuvalf14.github.io/EDWARD/
+**Archived campaign source:** `edward-loop-demo.html`
 
-## The released campaign
+## The Living Court campaign
 
 Four historical periods follow Edward from Towton through the crises of 1465–1469 to exile and restoration in 1470–1471. Each plays as a court loop of 21, 25, or 29 decisions. The loop length and optional stories respond to the court’s political and personal strain at its close. Authority, order, succession, relationships, competing affinities, promises, and the four sources of legitimacy shape the terms of each settlement. The final account describes the ruler’s political signature.
 
@@ -48,7 +58,7 @@ python build.py
 npm test
 ```
 
-The browser check requires Playwright and Chromium. Set `CHROMIUM_EXECUTABLE` to use an installed browser and `EDWARD_TEST_URL` to test the deployed build. `EDWARD_SCREENSHOTS` selects the screenshot directory. `build.py` validates the runtime files, copies `edward-loop-demo.html` to `index.html`, and writes the SHA-256 release manifest.
+The browser check requires Playwright and Chromium. Set `CHROMIUM_EXECUTABLE` to use an installed browser and `EDWARD_TEST_URL` to test the deployed build. `EDWARD_SCREENSHOTS` selects the screenshot directory. `build.py` validates the archived Living Court runtime files and writes its SHA-256 manifest.
 
 Active source:
 

@@ -1,6 +1,6 @@
 {
   "release": "EDWARD IV \u2014 The Living Court 1.10.2 \u00b7 Edward answers; the court responds",
-  "entry": "index.html",
+  "entry": "edward-loop-demo.html",
   "assets": [
     {
       "path": "assets/art/edward-icon.svg",
@@ -261,11 +261,6 @@
       "path": "edward-reign.js",
       "bytes": 48265,
       "sha256": "98a77986c11e3daf470aac1de524c96c2f3a49325e9d6b5d7236372254f5eba1"
-    },
-    {
-      "path": "index.html",
-      "bytes": 67356,
-      "sha256": "1094acc5684fecc5853ca9fac496e0f9dc15733b5e54e584f926798de38f54f7"
     }
   ]
 }

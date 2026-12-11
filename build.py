@@ -1,4 +1,4 @@
-"""Validate and assemble the released Living Court campaign for static hosting.
+"""Validate the archived Living Court campaign.
 
 The earlier simulation remains in source control. Its archived assembler is
 `python tools/build_legacy.py` and writes legacy-index.html, never this release.
@@ -18,13 +18,12 @@ required.update(['assets/art/portraits/court-faces.webp','assets/art/portraits/y
 config=ROOT/'_config.yml'
 if config.exists():
  patterns=[json.loads(line.strip()[2:]) for line in config.read_text().splitlines() if line.strip().startswith('- ')]
- for asset in required:
+
+ for asset in required - {'edward-loop-demo.html'}:
   if any(fnmatch.fnmatchcase(asset,pattern) or pattern.endswith('/') and asset.startswith(pattern) for pattern in patterns):
    raise SystemExit('Required runtime asset excluded by Pages: '+asset)
 for p in sorted(required):
  if not (ROOT/p).is_file():raise SystemExit('Missing required release asset: '+p)
-(ROOT/'index.html').write_text(html)
-required.add('index.html')
-manifest={'release':'EDWARD IV — The Living Court 1.10.2 · Edward answers; the court responds','entry':'index.html','assets':[{'path':p,'bytes':(ROOT/p).stat().st_size,'sha256':hashlib.sha256((ROOT/p).read_bytes()).hexdigest()} for p in sorted(required)]}
+manifest={'release':'EDWARD IV — The Living Court 1.10.2 · Edward answers; the court responds','entry':'edward-loop-demo.html','assets':[{'path':p,'bytes':(ROOT/p).stat().st_size,'sha256':hashlib.sha256((ROOT/p).read_bytes()).hexdigest()} for p in sorted(required)]}
 (ROOT/'release-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
-print('Built index.html; verified',len(required),'runtime assets;',sum(a['bytes'] for a in manifest['assets']),'bytes including opt-in audio.')
+print('Verified archived Living Court;',len(required),'runtime assets;',sum(a['bytes'] for a in manifest['assets']),'bytes including opt-in audio.')

@@ -5,6 +5,7 @@ exclude:
   - "*.cjs"
   - "index.template.html"
   - "legacy-index.html"
+  - "edward-loop-demo.html"
   - "node_modules/"
   - "Gemfile"
   - "Gemfile.lock"
